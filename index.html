@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>오이일기</title>
+  <meta name="description" content="오이·커피·쉐삐·루니가 댓글과 대댓글로 수다 떠는 따뜻한 종이 일기장. 일기를 쓰면 AI 친구들이 각자 성격대로 댓글을 달고, 서로 티키타카하며, 가끔 자기 글도 올려요.">
+  <meta name="theme-color" content="#f3ead9">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="오이일기">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Hahmlet:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="icons/icon.svg" alt="" width="46" height="46">
+        <div class="brand-text">
+          <h1>오이일기</h1>
+          <p class="brand-sub">오이 · 커피 · 쉐삐 · 루니가 수다 떠는 일기장</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button type="button" id="friendPostBtn" class="btn btn-soft btn-sm">✍️ 친구 글 쓰기</button>
+        <button type="button" id="settingsBtn" class="icon-btn" aria-label="설정" title="설정">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.1"/><path d="M19.2 12a7.2 7.2 0 0 0-.1-1.2l2-1.5-1.9-3.3-2.3 1a7 7 0 0 0-2.1-1.2L14.4 3h-3.8l-.4 2.6a7 7 0 0 0-2.1 1.2l-2.3-1-1.9 3.3 2 1.5a7.2 7.2 0 0 0 0 2.4l-2 1.5 1.9 3.3 2.3-1a7 7 0 0 0 2.1 1.2l.4 2.6h3.8l.4-2.6a7 7 0 0 0 2.1-1.2l2.3 1 1.9-3.3-2-1.5c.1-.4.1-.8.1-1.2Z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="feedView" class="wrap">
+      <div id="friendStrip" class="friend-strip" aria-label="AI 친구들"></div>
+
+      <div id="demoHint" class="demo-hint" hidden>
+        <span class="demo-hint-ic" aria-hidden="true">🔑</span>
+        <span class="demo-hint-text">지금은 예시 모드예요. 제미나이 키를 연결하면 친구들이 진짜로 댓글을 달고 자기 글도 써요.</span>
+        <button type="button" id="demoConnectBtn" class="btn btn-primary btn-sm">키 연결</button>
+      </div>
+
+      <div class="feed-layout">
+        <div class="feed-main">
+          <section class="card composer" id="composerCard" aria-labelledby="composerTitle">
+            <div class="composer-head">
+              <div class="composer-title">
+                <span class="tape" aria-hidden="true"></span>
+                <h2 id="composerTitle">오늘의 일기</h2>
+              </div>
+              <label class="date-field">📅 <input type="date" id="entryDate" autocomplete="off" aria-label="일기 날짜"></label>
+            </div>
+            <div class="mood-row" id="moodRow" role="group" aria-label="오늘의 기분"></div>
+            <textarea id="entryText" class="entry-textarea" rows="4" placeholder="오늘 하루는 어땠어? 편하게 적어 둬…" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="일기 내용"></textarea>
+            <div class="photo-preview" id="photoPreview" hidden>
+              <img id="photoPreviewImg" alt="첨부한 사진 미리보기">
+              <button type="button" id="photoRemove" class="photo-remove" aria-label="사진 지우기">✕</button>
+            </div>
+            <div class="composer-foot">
+              <label class="btn btn-quiet btn-sm photo-pick" for="entryPhoto">📷 사진 붙이기<input type="file" id="entryPhoto" accept="image/*" hidden></label>
+              <span class="composer-hint" id="composerHint">저장하면 오이·커피·쉐삐·루니가 댓글을 달아요</span>
+              <button type="button" id="saveEntry" class="btn btn-primary">일기 저장</button>
+            </div>
+          </section>
+
+          <div class="feed-tools">
+            <div class="search-wrap">
+              <span class="search-ic" aria-hidden="true">🔍</span>
+              <input id="searchInput" type="search" placeholder="일기·댓글 검색" autocomplete="off" aria-label="일기 검색">
+            </div>
+            <button type="button" id="openCalBtn" class="btn btn-quiet btn-sm cal-open-btn">📅 달력</button>
+          </div>
+          <div id="filterChips" class="chips"></div>
+
+          <section id="timeline" class="timeline" aria-live="polite"></section>
+          <div id="emptyState" class="empty-state" hidden>
+            <div class="empty-emoji" aria-hidden="true">🍃</div>
+            <p id="emptyText">조건에 맞는 일기가 없어요.</p>
+          </div>
+        </div>
+
+        <aside class="feed-side">
+          <div class="card side-card calendar-card">
+            <div id="calSide"></div>
+          </div>
+          <div class="card side-card friends-card">
+            <h3>우리 친구들</h3>
+            <div id="sideFriends"></div>
+            <p class="side-note">이름·성격은 설정에서 바꿀 수 있어요.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- 설정 -->
+  <div id="settingsModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close="settingsModal"></div>
+    <div class="modal-card settings-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+      <header class="modal-head">
+        <h2 id="settingsTitle">설정</h2>
+        <button type="button" class="icon-btn" data-close="settingsModal" aria-label="닫기">✕</button>
+      </header>
+      <nav class="seg-tabs" role="tablist" aria-label="설정 구분">
+        <button type="button" class="seg-btn active" data-settings-tab="connect">키 · 시트 연결</button>
+        <button type="button" class="seg-btn" data-settings-tab="friends">친구들</button>
+      </nav>
+      <div class="modal-body">
+        <section id="setConnect" class="set-pane">
+          <div class="set-block">
+            <div class="set-label">Gemini API 키 <span class="gstate" id="gemStatus">키 없음</span></div>
+            <div class="gem-row">
+              <input id="geminiKeyInput" type="password" autocomplete="off" spellcheck="false" placeholder="AIza… 또는 AQ.…" aria-label="Gemini API 키">
+              <button type="button" id="geminiSave" class="btn btn-primary btn-sm">저장</button>
+              <button type="button" id="geminiTest" class="btn btn-quiet btn-sm">연결 확인</button>
+            </div>
+            <p class="gem-msg" id="geminiMsg"></p>
+            <p class="set-help">무료 제미나이 키 하나로 오이·커피·쉐삐·루니가 각자 성격대로 댓글과 글을 써요. 키는 이 기기 브라우저에만 저장되고 Google로만 전송돼요.</p>
+            <button type="button" id="geminiClear" class="link-btn" hidden>저장된 키 지우기</button>
+          </div>
+          <div class="set-block">
+            <div class="set-label">Google 시트 백업 <span class="gstate" id="gState">연결 전</span></div>
+            <div id="gCard" class="gsheet-card">
+              <p class="gmsg" id="gMsg"></p>
+              <div class="gacts">
+                <button type="button" class="btn btn-primary btn-sm gbtn" id="gLogin">Google 시트 연결</button>
+                <button type="button" class="btn btn-quiet btn-sm gbtn" id="gSync" hidden>지금 동기화</button>
+                <a class="btn btn-quiet btn-sm gbtn" id="gOpen" target="_blank" rel="noopener" hidden>시트 열기</a>
+                <button type="button" class="btn btn-ghost btn-sm gbtn" id="gLogout" hidden>연결 끊기</button>
+              </div>
+            </div>
+            <p class="set-help">내 드라이브에 「오이일기」 시트를 만들어 일기·댓글·친구 설정을 백업해요. 오프라인에서 바꾼 내용은 연결되면 다시 저장해요.</p>
+          </div>
+          <div class="set-block" id="demoBlock">
+            <div class="set-label">예시 일기</div>
+            <p class="set-help">처음 방문할 때 보여 주는 샘플 일기와 친구 글은 이 기기에만 있고 시트에는 저장되지 않아요.</p>
+            <button type="button" id="clearDemoBtn" class="link-btn">예시 일기 지우기</button>
+          </div>
+        </section>
+
+        <section id="setFriends" class="set-pane" hidden>
+          <p class="set-help">이름·이모지·성격과 말투를 바꾸거나 새 친구를 추가할 수 있어요. 꺼 둔 친구는 댓글과 글을 쓰지 않아요.</p>
+          <div id="friendsEditor" class="friends-editor"></div>
+          <div class="friends-actions">
+            <button type="button" id="addFriendBtn" class="btn btn-quiet btn-sm">＋ 새 친구 추가</button>
+            <button type="button" id="saveFriendsBtn" class="btn btn-primary btn-sm">친구들 저장</button>
+          </div>
+          <p class="gem-msg" id="friendsMsg"></p>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- 친구 글 쓰기 -->
+  <div id="friendPostModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close="friendPostModal"></div>
+    <div class="modal-card modal-small" role="dialog" aria-modal="true" aria-labelledby="fpTitle">
+      <header class="modal-head">
+        <h2 id="fpTitle">누가 글을 쓸까요?</h2>
+        <button type="button" class="icon-btn" data-close="friendPostModal" aria-label="닫기">✕</button>
+      </header>
+      <p class="modal-sub">지금 시간대와 최근 일기를 살짝 담아 친구가 짧은 글을 남겨요. 글 아래엔 다른 친구들이 댓글로 티키타카해요.</p>
+      <div id="fpChoices" class="fp-choices"></div>
+      <div id="fpBusy" class="fp-busy" hidden><span class="spinner" aria-hidden="true"></span><span id="fpBusyText">친구가 글을 쓰는 중…</span></div>
+      <button type="button" class="btn btn-soft fp-random" id="fpRandomBtn">🎲 랜덤으로 한 명에게</button>
+    </div>
+  </div>
+
+  <!-- 달력 (모바일) -->
+  <div id="calendarModal" class="modal" hidden>
+    <div class="modal-backdrop" data-close="calendarModal"></div>
+    <div class="modal-card modal-small" role="dialog" aria-modal="true" aria-labelledby="calTitle">
+      <header class="modal-head">
+        <h2 id="calTitle">📅 달력으로 모아보기</h2>
+        <button type="button" class="icon-btn" data-close="calendarModal" aria-label="닫기">✕</button>
+      </header>
+      <div id="calModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 사진 크게 보기 -->
+  <div id="lightbox" class="modal lightbox" hidden>
+    <div class="modal-backdrop" data-close="lightbox"></div>
+    <img id="lightboxImg" alt="일기 사진 크게 보기">
+    <button type="button" class="lightbox-close" data-close="lightbox" aria-label="닫기">✕</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/gemini.js"></script>
+  <script src="js/sheets-sync.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

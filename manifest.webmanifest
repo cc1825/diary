@@ -1,0 +1,15 @@
+{
+  "name": "오이일기",
+  "short_name": "오이일기",
+  "description": "오이·커피·쉐삐·루니가 댓글과 대댓글로 수다 떠는 따뜻한 종이 일기장.",
+  "lang": "ko",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f3ead9",
+  "theme_color": "#55733f",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

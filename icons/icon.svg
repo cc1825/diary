@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>오이일기</title>
+  <defs>
+    <linearGradient id="bg" x1="30" y1="20" x2="482" y2="492" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f9ead0"/>
+      <stop offset="1" stop-color="#e8c58b"/>
+    </linearGradient>
+    <linearGradient id="cover" x1="120" y1="80" x2="380" y2="440" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#64854b"/>
+      <stop offset="1" stop-color="#466031"/>
+    </linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#6b4a21" flood-opacity="0.28"/>
+    </filter>
+  </defs>
+  <rect width="512" height="512" fill="url(#bg)"/>
+  <circle cx="256" cy="262" r="206" fill="#fff6e2" opacity="0.5"/>
+  <g filter="url(#sh)">
+    <rect x="104" y="74" width="304" height="368" rx="40" fill="url(#cover)"/>
+    <rect x="104" y="74" width="304" height="368" rx="40" fill="none" stroke="#3a5228" stroke-width="6"/>
+    <rect x="142" y="110" width="232" height="296" rx="20" fill="#fffaf0"/>
+    <g fill="#3a5228">
+      <circle cx="104" cy="132" r="13"/>
+      <circle cx="104" cy="204" r="13"/>
+      <circle cx="104" cy="276" r="13"/>
+      <circle cx="104" cy="348" r="13"/>
+    </g>
+    <g stroke="#ecd9b8" stroke-width="11" stroke-linecap="round">
+      <line x1="178" y1="188" x2="326" y2="188"/>
+      <line x1="178" y1="232" x2="304" y2="232"/>
+      <line x1="178" y1="276" x2="338" y2="276"/>
+      <line x1="178" y1="320" x2="268" y2="320"/>
+    </g>
+    <g transform="translate(300 354) rotate(-30)">
+      <rect x="-62" y="-22" width="124" height="44" rx="22" fill="#8fbd6b" stroke="#4d7436" stroke-width="6"/>
+      <g stroke="#c4e0a5" stroke-width="6" stroke-linecap="round">
+        <line x1="-34" y1="-9" x2="-34" y2="9"/>
+        <line x1="-8" y1="-11" x2="-8" y2="11"/>
+        <line x1="18" y1="-9" x2="18" y2="9"/>
+      </g>
+    </g>
+    <g>
+      <path d="M262 62 h112 a20 20 0 0 1 20 20 v44 a20 20 0 0 1 -20 20 h-62 l-24 22 v-22 h-26 a20 20 0 0 1 -20 -20 v-44 a20 20 0 0 1 20 -20 z" fill="#fffdf7" stroke="#466031" stroke-width="6"/>
+      <g fill="#7aa15c">
+        <circle cx="292" cy="104" r="8"/>
+        <circle cx="322" cy="104" r="8"/>
+        <circle cx="352" cy="104" r="8"/>
+      </g>
+    </g>
+  </g>
+</svg>
